@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azhar Aslam — Director & Creative Archive</title>
+<meta name="description" content="Portofolio karya pilihan Azhar Aslam — Videografi & DOP, Animation & VFX, Unreal Game Development, dan Music Composing.">
+
+<!-- Google Fonts: Anton, Space Grotesk, JetBrains Mono -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['Anton', 'sans-serif'],
+          sans: ['Space Grotesk', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  /* =========================================================
+     SWISS-EDITORIAL & FILM ARCHIVE DESIGN TOKENS
+     ========================================================= */
+  :root {
+    --bg: #F4F3EF;
+    --bg-elevated: #ECEAE3;
+    --ink: #111113;
+    --ink-dim: #52514C;
+    --line: rgba(17, 17, 19, 0.14);
+    --line-strong: rgba(17, 17, 19, 0.34);
+
+    /* Restrained Discipline Accents */
+    --c-camera: #D9381E;
+    --c-anim: #15803D;
+    --c-game: #3B49DF;
+    --c-music: #C26D18;
+    --active-accent: var(--c-camera);
+
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.dark {
+    --bg: #0B0B0C;
+    --bg-elevated: #131316;
+    --ink: #F4F3EF;
+    --ink-dim: #9D9B93;
+    --line: rgba(244, 243, 239, 0.14);
+    --line-strong: rgba(244, 243, 239, 0.34);
+
+    --c-camera: #F05238;
+    --c-anim: #22C55E;
+    --c-game: #818CF8;
+    --c-music: #F59E0B;
+  }
+
+  /* =========================================================
+     BASE RESET & TYPOGRAPHY
+     ========================================================= */
+  * {
+    box-sizing: border-box;
+    border-radius: 0px;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.35s var(--ease-editorial), color 0.35s var(--ease-editorial);
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.1s !important;
+    }
+  }
+
+  /* Circular Reveal View Transition */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) { z-index: 9999; }
+  ::view-transition-old(root) { z-index: 1; }
+
+  /* =========================================================
+     HAIRLINE ARCHITECTURAL UTILITIES
+     ========================================================= */
+  .b-all { border: 1px solid var(--line); }
+  .b-t { border-top: 1px solid var(--line); }
+  .b-b { border-bottom: 1px solid var(--line); }
+  .b-l { border-left: 1px solid var(--line); }
+  .b-r { border-right: 1px solid var(--line); }
+
+  /* Top Scroll Progress Rule */
+  .scroll-rule {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    z-index: 100;
+    background-color: var(--active-accent);
+    transition: width 0.08s linear, background-color 0.3s ease;
+  }
+
+  /* =========================================================
+     DISCIPLINE SCOPING
+     ========================================================= */
+  .work-section[data-cat="camera"] { --sec-accent: var(--c-camera); }
+  .work-section[data-cat="animation"] { --sec-accent: var(--c-anim); }
+  .work-section[data-cat="gamedev"] { --sec-accent: var(--c-game); }
+  .work-section[data-cat="music"] { --sec-accent: var(--c-music); }
+
+  .sec-accent { color: var(--sec-accent); }
+  .sec-accent-bg { background-color: var(--sec-accent); color: #ffffff; }
+  html.dark .sec-accent-bg { color: #0B0B0C; }
+
+  /* =========================================================
+     STICKY INDEX NAVIGATION BAR
+     ========================================================= */
+  .index-tab {
+    color: var(--ink-dim);
+    background: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .index-tab:hover {
+    color: var(--ink);
+    background: var(--bg-elevated);
+  }
+  .index-tab.active {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .index-tab .tab-dot {
+    background-color: var(--tab-accent);
+  }
+
+  /* =========================================================
+     VIEWFINDER FRAME & EMBED FACADE
+     ========================================================= */
+  .frame-shell {
+    position: relative;
+    background: #080809;
+    border: 1px solid var(--line);
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    overflow: hidden;
+  }
+  .frame-shell.audio-shell {
+    aspect-ratio: auto;
+    min-height: 180px;
+    background: var(--bg-elevated);
+  }
+  .frame-shell iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  /* Subtle Camera Viewfinder Corner Ticks */
+  .vf-tick {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    z-index: 6;
+    pointer-events: none;
+    border-color: rgba(255, 255, 255, 0.55);
+  }
+  .vf-tl { top: 10px; left: 10px; border-top: 1.5px solid; border-left: 1.5px solid; }
+  .vf-tr { top: 10px; right: 10px; border-top: 1.5px solid; border-right: 1.5px solid; }
+  .vf-bl { bottom: 10px; left: 10px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+  .vf-br { bottom: 10px; right: 10px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+  .embed-facade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .embed-facade::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 11, 12, 0.42);
+    transition: background-color 0.25s ease;
+  }
+  .embed-facade:hover::before {
+    background: rgba(11, 11, 12, 0.24);
+  }
+
+  /* Crisp Rectangular Director Play Trigger */
+  .play-trigger {
+    position: relative;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .embed-facade:hover .play-trigger {
+    background: var(--sec-accent);
+    border-color: var(--sec-accent);
+    color: #ffffff;
+  }
+  html.dark .embed-facade:hover .play-trigger {
+    color: #0B0B0C;
+  }
+
+  .source-tag {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    z-index: 5;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #F4F3EF;
+    background: rgba(11, 11, 12, 0.82);
+    border: 1px solid rgba(244, 243, 239, 0.2);
+    padding: 4px 8px;
+  }
+
+  /* =========================================================
+     EDITORIAL SCROLL REVEAL (SUBTLE & UNHURRIED)
+     ========================================================= */
+  .archive-row {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s var(--ease-editorial), transform 0.6s var(--ease-editorial);
+  }
+  .archive-row.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Expandable Production Note Drawer */
+  .note-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s var(--ease-editorial);
+  }
+  .note-drawer.open {
+    grid-template-rows: 1fr;
+  }
+  .note-drawer-inner {
+    overflow: hidden;
+  }
+
+  /* Hide Horizontal Scrollbar */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+</head>
+<body class="antialiased">
+
+  <!-- Top Scroll Rule -->
+  <div class="scroll-rule" id="scrollRule" role="progressbar" aria-label="Progres gulir halaman"></div>
+
+  <!-- =========================================================
+       1. MINIMAL FIXED TOP BAR (64px)
+       ========================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 h-16 b-b" style="background-color: var(--bg);">
+    <div class="max-w-[1280px] mx-auto h-full px-4 sm:px-8 flex items-center justify-between">
+      <!-- Wordmark -->
+      <a href="#top" class="font-display text-xl sm:text-2xl tracking-wide uppercase flex items-center gap-1.5">
+        <span>AZHAR ASLAM</span>
+        <span class="inline-block w-2 h-2" style="background-color: var(--active-accent);"></span>
+      </a>
+
+      <!-- Center Uppercase Mono Links -->
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-7 font-mono text-[11px] font-semibold tracking-[0.1em] uppercase" style="color: var(--ink-dim);">
+        <a href="#camera" class="hover:text-[var(--ink)] transition-colors py-2">01 CAMERA</a>
+        <a href="#animation" class="hover:text-[var(--ink)] transition-colors py-2">02 ANIMASI</a>
+        <a href="#gamedev" class="hover:text-[var(--ink)] transition-colors py-2">03 GAME</a>
+        <a href="#music" class="hover:text-[var(--ink)] transition-colors py-2">04 MUSIK</a>
+        <a href="#contact" class="hover:text-[var(--ink)] transition-colors py-2">05 KONTAK</a>
+      </nav>
+
+      <!-- Right Controls: Mobile Contact + Crisp 1px Circular Theme Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="md:hidden font-mono text-[11px] font-semibold uppercase tracking-wider px-3 py-1.5 b-all" style="color: var(--ink);">
+          KONTAK
+        </a>
+        <button id="themeToggle" type="button" aria-label="Ganti tema terang atau gelap"
+          class="w-10 h-10 !rounded-full b-all flex items-center justify-center transition-colors hover:bg-[var(--bg-elevated)]">
+          <!-- Sun Icon (shown in Dark Mode) -->
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <!-- Moon Icon (shown in Light Mode) -->
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="top"></div>
+
+  <!-- =========================================================
+       2. EDITORIAL SWISS HERO SECTION (12-COLUMN GRID)
+       ========================================================= -->
+  <main>
+    <section id="hero" class="max-w-[1280px] mx-auto px-4 sm:px-8 pt-28 sm:pt-36 pb-12 sm:pb-16">
+      <!-- Top Metadata Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 sm:mb-8 b-b font-mono text-[11px] font-semibold tracking-[0.12em] uppercase">
+        <span style="color: var(--c-camera);">PORTOFOLIO & KARYA PILIHAN — 2026</span>
+        <span style="color: var(--ink-dim);">ARCHIVE INDEX // MULTI-DISCIPLINE</span>
+      </div>
+
+      <!-- Massive Display Headline -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10 sm:mb-14">
+        <div class="lg:col-span-9">
+          <h1 class="font-display uppercase tracking-tight leading-[0.92] text-[60px] sm:text-[96px] md:text-[124px] lg:text-[144px]">
+            AZHAR ASLAM
+          </h1>
+        </div>
+        <div class="lg:col-span-3 lg:text-right pb-2">
+          <p class="font-mono text-xs uppercase tracking-[0.08em] leading-relaxed" style="color: var(--ink-dim);">
+            FILM & VIDEOGRAPHY<br>
+            3D ANIMATION & VFX<br>
+            UNREAL GAME DEV<br>
+            MUSIC COMPOSING
+          </p>
+        </div>
+      </div>
+
+      <!-- 4-Column Hairline-Bordered Editorial Index Table -->
+      <div class="grid grid-cols-1 md:grid-cols-12 b-t b-l">
+        <!-- Col 1-6: Exact Author Bio -->
+        <div class="md:col-span-6 p-5 sm:p-7 b-r b-b flex flex-col justify-between">
+          <span class="font-mono text-[10.5px] font-bold tracking-[0.12em] uppercase mb-3 block" style="color: var(--ink-dim);">
+            00 / STATEMENT & BIOGRAFI
+          </span>
+          <p class="text-[15px] sm:text-base leading-[1.68] font-normal">
+            Halo, aku adalah Videografer dan Editor Video yang tertarik didalam dunia kreatif yang ada di media digital. Aku membuat beberapa karya seperti Video & Film pendek, Animasi & VFX, hingga Game Development dan Music Composing. Alasan aku mempelajari banyak hal ialah supaya semua kemampuanku bisa diintegrasikan dalam satu jenis karya tertentu. Penasaran dengan karya-karyaku?
+          </p>
+        </div>
+
+        <!-- Col 7-9: Multi-Disciplinary Integration Focus -->
+        <div class="md:col-span-3 p-5 sm:p-7 b-r b-b flex flex-col justify-between">
+          <span class="font-mono text-[10.5px] font-bold tracking-[0.12em] uppercase mb-3 block" style="color: var(--ink-dim);">
+            FOKUS INTEGRASI
+          </span>
+          <ul class="space-y-2.5 font-mono text-xs">
+            <li class="flex items-start gap-2">
+              <span style="color: var(--c-camera);">■</span>
+              <span>6+ Tahun Videografi, Directing & Color Grading</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span style="color: var(--c-anim);">■</span>
+              <span>Real-time 3D Visualizer, Niagara & Chaos VFX</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span style="color: var(--c-game);">■</span>
+              <span>Unreal Engine 5 Interactive Environments</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span style="color: var(--c-music);">■</span>
+              <span>Original Scoring & Tonal Ambience Design</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 10-12: Quick Directory Jump Table -->
+        <div class="md:col-span-3 p-5 sm:p-7 b-r b-b flex flex-col justify-between" style="background-color: var(--bg-elevated);">
+          <span class="font-mono text-[10.5px] font-bold tracking-[0.12em] uppercase mb-3 block" style="color: var(--ink-dim);">
+            DIREKTORI KARYA
+          </span>
+          <div class="flex flex-col divide-y" style="border-color: var(--line);">
+            <a href="#camera" class="py-2 font-mono text-xs font-semibold flex items-center justify-between hover:pl-1.5 transition-all">
+              <span>01. VIDEOGRAFI & EDITING</span>
+              <span style="color: var(--c-camera);">→</span>
+            </a>
+            <a href="#animation" class="py-2 font-mono text-xs font-semibold flex items-center justify-between hover:pl-1.5 transition-all">
+              <span>02. ANIMATION & VFX</span>
+              <span style="color: var(--c-anim);">→</span>
+            </a>
+            <a href="#gamedev" class="py-2 font-mono text-xs font-semibold flex items-center justify-between hover:pl-1.5 transition-all">
+              <span>03. GAME DEVELOPMENT</span>
+              <span style="color: var(--c-game);">→</span>
+            </a>
+            <a href="#music" class="py-2 font-mono text-xs font-semibold flex items-center justify-between hover:pl-1.5 transition-all">
+              <span>04. MUSIC PRODUCING</span>
+              <span style="color: var(--c-music);">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. STICKY DISCIPLINE INDEX BAR
+         ========================================================= -->
+    <div class="sticky top-16 z-40 b-t b-b" style="background-color: var(--bg);">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-8">
+        <nav id="catNav" aria-label="Indeks kategori karya" class="flex items-stretch overflow-x-auto no-scrollbar divide-x" style="border-color: var(--line);">
+          <a href="#camera" data-target="camera" class="index-tab active px-4 sm:px-6 py-3.5 font-mono text-[11px] font-bold tracking-[0.08em] uppercase whitespace-nowrap flex items-center gap-2.5" style="--tab-accent: var(--c-camera);">
+            <span class="tab-dot w-2 h-2 inline-block"></span>
+            01 / CAMERA & DOP
+          </a>
+          <a href="#animation" data-target="animation" class="index-tab px-4 sm:px-6 py-3.5 font-mono text-[11px] font-bold tracking-[0.08em] uppercase whitespace-nowrap flex items-center gap-2.5" style="--tab-accent: var(--c-anim);">
+            <span class="tab-dot w-2 h-2 inline-block"></span>
+            02 / ANIMATION & VFX
+          </a>
+          <a href="#gamedev" data-target="gamedev" class="index-tab px-4 sm:px-6 py-3.5 font-mono text-[11px] font-bold tracking-[0.08em] uppercase whitespace-nowrap flex items-center gap-2.5" style="--tab-accent: var(--c-game);">
+            <span class="tab-dot w-2 h-2 inline-block"></span>
+            03 / GAME DEV
+          </a>
+          <a href="#music" data-target="music" class="index-tab px-4 sm:px-6 py-3.5 font-mono text-[11px] font-bold tracking-[0.08em] uppercase whitespace-nowrap flex items-center gap-2.5" style="--tab-accent: var(--c-music);">
+            <span class="tab-dot w-2 h-2 inline-block"></span>
+            04 / MUSIC PRODUCING
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         4. SECTION 01 — VIDEOGRAFI & EDITING (#camera)
+         ========================================================= -->
+    <section id="camera" data-cat="camera" class="work-section max-w-[1280px] mx-auto px-4 sm:px-8 py-16 sm:py-24 scroll-mt-28 b-b">
+      <!-- Split Editorial Section Header -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 mb-10 b-b items-end">
+        <div class="lg:col-span-7">
+          <div class="flex items-center gap-3 mb-2 font-mono text-xs font-bold tracking-[0.12em] uppercase sec-accent">
+            <span>01 / KATEGORI</span>
+            <span class="h-[1px] w-8 inline-block" style="background-color: var(--sec-accent);"></span>
+          </div>
+          <h2 class="font-display uppercase text-4xl sm:text-6xl leading-[0.94] tracking-tight">
+            Videografi & Editing
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-sm sm:text-[15px] leading-relaxed" style="color: var(--ink-dim);">
+            Berpengalaman dalam Videografi selama 6 tahun dalam merekam dan mengedit konten berupa video, berikut adalah karya-karya yang pernah saya buat.
+          </p>
+        </div>
+      </div>
+
+      <!-- Compilation Reel Block -->
+      <div class="mb-14 sm:mb-16">
+        <div class="flex items-center justify-between px-3.5 py-2 b-t b-l b-r font-mono text-[11px] font-semibold uppercase tracking-[0.08em]" style="background-color: var(--bg-elevated);">
+          <span>REEL 01 // CAMERA / DOP — COMPILATION REEL</span>
+          <span class="sec-accent">16:9 MASTER</span>
+        </div>
+        <div class="frame-shell">
+          <span class="vf-tick vf-tl"></span>
+          <span class="vf-tick vf-tr"></span>
+          <span class="vf-tick vf-bl"></span>
+          <span class="vf-tick vf-br"></span>
+          <button type="button" class="embed-facade"
+            style="background-image:url('https://picsum.photos/seed/camerareel/1600/900')"
+            data-embed-type="iframe"
+            data-src="GANTI_DENGAN_LINK_VIDEO_KOMPILASI_CAMERA"
+            aria-label="Putar video kompilasi Camera / DOP">
+            <span class="play-trigger">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              PUTAR COMPILATION REEL
+            </span>
+            <span class="source-tag">REEL KOMPILASI — KLIK UNTUK MEMUAT</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Archive Project Rows -->
+      <div class="divide-y" style="border-color: var(--line);">
+
+        <!-- PROJECT 01.1: TEKAD (Autoplay Reel) -->
+        <article class="archive-row py-10 sm:py-12 first:pt-0">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+            <!-- 7 Columns: 16:9 Frame -->
+            <div class="lg:col-span-7">
+              <div class="frame-shell">
+                <span class="vf-tick vf-tl"></span>
+                <span class="vf-tick vf-tr"></span>
+                <span class="vf-tick vf-bl"></span>
+                <span class="vf-tick vf-br"></span>
+                <iframe
+                  src="https://www.youtube.com/embed/8pITd1a2giQ?autoplay=1&mute=1&loop=1&playlist=8pITd1a2giQ&rel=0&controls=1"
+                  loading="lazy"
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowfullscreen
+                  title="TEKAD — Autoplay Reel"></iframe>
+                <span class="source-tag pointer-events-none">AUTOPLAY — YOUTUBE</span>
+              </div>
+            </div>
+
+            <!-- 5 Columns: Specification Sheet -->
+            <div class="lg:col-span-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3 font-mono text-xs font-bold">
+                  <span class="sec-accent">INDEX 01.1</span>
+                  <span style="color: var(--ink-dim);">SHORT FILM // SILENT</span>
+                </div>
+
+                <!-- Crisp 1px Mono Tags -->
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all">Film Pendek</span>
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all sec-accent">Juara 1 FLS3N Tingkat Kota Jakarta Utara</span>
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all sec-accent">Juara 3 Harapan FLS3N Tingkat Provinsi Jakarta</span>
+                </div>
+
+                <h3 class="font-display uppercase text-3xl sm:text-4xl leading-[0.98] mb-5">TEKAD</h3>
+
+                <!-- 1px Hairline Spec Table -->
+                <div class="b-t mb-5 text-sm">
+                  <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Jenis</span>
+                    <span class="font-medium">Film Pendek 3 Menit - Tanpa Dialog</span>
+                  </div>
+                  <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Role</span>
+                    <span class="font-medium">Videografer, Editor dan Music Composer</span>
+                  </div>
+                  <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b items-center">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Software</span>
+                    <div class="flex items-center gap-3">
+                      <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/DaVinci_Resolve_Studio.png" alt="DaVinci Resolve 20" title="DaVinci Resolve 20" class="w-7 h-7 object-contain" onerror="this.src='https://placehold.co/28x28/111113/ffffff?text=DR'">
+                      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Adobe_After_Effects_CC_icon.svg/960px-Adobe_After_Effects_CC_icon.svg.png" alt="After Effects" title="After Effects" class="w-6 h-6 object-contain" onerror="this.src='https://placehold.co/24x24/111113/ffffff?text=AE'">
+                      <img src="https://downloads.image-line.com/Press/FL%20Studio%20Mobile3%20Rounded%201024.png" alt="FL Studio Mobile" title="FL Studio Mobile (Music Composition)" class="w-6 h-6 object-contain" onerror="this.src='https://placehold.co/24x24/111113/ffffff?text=FL'">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Expandable Production Notes + Summary -->
+                <p class="text-sm leading-relaxed mb-5" style="color: var(--ink-dim);">
+                  Di film ini, saya menggunakan komposisi yang sederhana. Kemudian untuk Color grading saya menerapkan konsep "Color psychology" yaitu merubah nuansa secara visual untuk menyampaikan emosi yang dirasakan oleh pemeran utama. Selain itu, di film ini saya berperan sebagai Music Composer, selain mengkomposisi musik saya juga mengubah mood audio menggunakan Tonal ambience yang sesuai dengan mood dan jalan cerita.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 b-t">
+                <a href="https://www.youtube.com/watch?v=8pITd1a2giQ" target="_blank" rel="noopener"
+                   class="font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:underline">
+                  LIHAT PROYEK LENGKAP <span>→</span>
+                </a>
+                <button type="button" class="drawer-toggle font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all hover:bg-[var(--bg-elevated)]" aria-expanded="false">
+                  CATATAN PRODUKSI +
+                </button>
+              </div>
+
+              <div class="note-drawer">
+                <div class="note-drawer-inner">
+                  <div class="mt-3 p-3.5 b-all font-mono text-xs leading-relaxed" style="background-color: var(--bg-elevated); color: var(--ink-dim);">
+                    PENDEKATAN: Tanpa dialog lisan, narasi bertumpu pada pergeseran temperatur warna (Color Psychology) dan transisi Tonal Ambience untuk memetakan eskalasi konflik batin tokoh utama.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 01.2: Jejak Istiqomah Jamal -->
+        <article class="archive-row py-10 sm:py-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+            <div class="lg:col-span-7">
+              <div class="frame-shell">
+                <span class="vf-tick vf-tl"></span>
+                <span class="vf-tick vf-tr"></span>
+                <span class="vf-tick vf-bl"></span>
+                <span class="vf-tick vf-br"></span>
+                <button type="button" class="embed-facade"
+                  style="background-image:url('https://i.ytimg.com/vi/TxZC4RTgjNI/hqdefault.jpg')"
+                  data-embed-type="iframe"
+                  data-src="https://www.youtube.com/embed/TxZC4RTgjNI?autoplay=1&rel=0"
+                  aria-label="Putar video Jejak Istiqomah Jamal">
+                  <span class="play-trigger">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    PUTAR FILM
+                  </span>
+                  <span class="source-tag">YOUTUBE</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3 font-mono text-xs font-bold">
+                  <span class="sec-accent">INDEX 01.2</span>
+                  <span style="color: var(--ink-dim);">SHORT FILM // SUNDA</span>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all">Film Pendek</span>
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all sec-accent">Festival Film Pendek Madrasah</span>
+                </div>
+
+                <h3 class="font-display uppercase text-3xl sm:text-4xl leading-[0.98] mb-5">Jejak Istiqomah Jamal</h3>
+
+                <div class="b-t mb-5 text-sm">
+                  <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Jenis</span>
+                    <span class="font-medium">Film Pendek - 8 Menit</span>
+                  </div>
+                  <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Role</span>
+                    <span class="font-medium">Videografer, Editor dan Music Composer</span>
+                  </div>
+                  <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b items-center">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Software</span>
+                    <div class="flex items-center gap-3">
+                      <img src="https://images.seeklogo.com/logo-png/43/1/capcut-logo-png_seeklogo-437025.png" alt="CapCut" title="CapCut" class="w-6 h-6 object-contain" onerror="this.src='https://placehold.co/24x24/111113/ffffff?text=CC'">
+                      <img src="https://downloads.image-line.com/Press/FL%20Studio%20Mobile3%20Rounded%201024.png" alt="FL Studio Mobile" title="FL Studio Mobile (Music Composition)" class="w-6 h-6 object-contain" onerror="this.src='https://placehold.co/24x24/111113/ffffff?text=FL'">
+                    </div>
+                  </div>
+                </div>
+
+                <p class="text-sm leading-relaxed mb-5" style="color: var(--ink-dim);">
+                  Film pendek ini berlatar budaya dengan berbahasa Sunda, menceritakan kisah seorang pemuda yang berjuang dalam menjalani kehidupan sekolah, Namun ia tetap Istiqomah (Konsisten) dalam melakukan kebaikan.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 b-t">
+                <a href="https://www.youtube.com/watch?v=TxZC4RTgjNI" target="_blank" rel="noopener"
+                   class="font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:underline">
+                  LIHAT PROYEK LENGKAP <span>→</span>
+                </a>
+                <button type="button" class="drawer-toggle font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all hover:bg-[var(--bg-elevated)]" aria-expanded="false">
+                  CATATAN PRODUKSI +
+                </button>
+              </div>
+
+              <div class="note-drawer">
+                <div class="note-drawer-inner">
+                  <div class="mt-3 p-3.5 b-all font-mono text-xs leading-relaxed" style="background-color: var(--bg-elevated); color: var(--ink-dim);">
+                    PENDEKATAN: Dialog berbahasa Sunda autentik dipadukan dengan musik ilustrasi orisinal yang digarap di FL Studio Mobile untuk menjaga nuansa lokal yang hangat.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 01.3: HAFLAH AKHIRUSANAH (4-Slide Video Switcher) -->
+        <article class="archive-row py-10 sm:py-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+            <div class="lg:col-span-7">
+              <div class="slider-wrap" data-carousel="haflah">
+                <!-- Sharp Archive Control Strip -->
+                <div class="flex items-center justify-between px-3.5 py-2 b-t b-l b-r font-mono text-[11px] font-bold uppercase" style="background-color: var(--bg-elevated);">
+                  <span class="slide-counter">REEL SERIES // 01 / 04</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-dir="prev" aria-label="Video Sebelumnya" class="px-2.5 py-1 b-all hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors">
+                      ← PREV
+                    </button>
+                    <button type="button" data-dir="next" aria-label="Video Selanjutnya" class="px-2.5 py-1 b-all hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors">
+                      NEXT →
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Slide 1: Instagram -->
+                <div class="frame-shell slide-panel" style="display:block;">
+                  <span class="vf-tick vf-tl"></span><span class="vf-tick vf-tr"></span><span class="vf-tick vf-bl"></span><span class="vf-tick vf-br"></span>
+                  <button type="button" class="embed-facade"
+                    style="background-image:url('https://picsum.photos/seed/haflah1/900/506')"
+                    data-embed-type="iframe"
+                    data-src="https://www.instagram.com/reel/C83w-EXxPZe/embed/"
+                    aria-label="Putar video Instagram 1/4">
+                    <span class="play-trigger">
+                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      PUTAR REEL 01
+                    </span>
+                    <span class="source-tag">INSTAGRAM - 1/4</span>
+                  </button>
+                </div>
+
+                <!-- Slide 2: YouTube -->
+                <div class="frame-shell slide-panel" style="display:none;">
+                  <span class="vf-tick vf-tl"></span><span class="vf-tick vf-tr"></span><span class="vf-tick vf-bl"></span><span class="vf-tick vf-br"></span>
+                  <button type="button" class="embed-facade"
+                    style="background-image:url('https://i.ytimg.com/vi/c01K60DZ5VE/maxresdefault.jpg')"
+                    data-embed-type="iframe"
+                    data-src="https://www.youtube.com/embed/c01K60DZ5VE?autoplay=1"
+                    aria-label="Putar video YouTube 2/4">
+                    <span class="play-trigger">
+                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      PUTAR REEL 02
+                    </span>
+                    <span class="source-tag">YOUTUBE - 2/4</span>
+                  </button>
+                </div>
+
+                <!-- Slide 3: Instagram -->
+                <div class="frame-shell slide-panel" style="display:none;">
+                  <span class="vf-tick vf-tl"></span><span class="vf-tick vf-tr"></span><span class="vf-tick vf-bl"></span><span class="vf-tick vf-br"></span>
+                  <button type="button" class="embed-facade"
+                    style="background-image:url('https://picsum.photos/seed/haflah3/900/506')"
+                    data-embed-type="iframe"
+                    data-src="https://www.instagram.com/reel/DDUdROyyGaq/embed/"
+                    aria-label="Putar video Instagram 3/4">
+                    <span class="play-trigger">
+                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      PUTAR REEL 03
+                    </span>
+                    <span class="source-tag">INSTAGRAM - 3/4</span>
+                  </button>
+                </div>
+
+                <!-- Slide 4: Instagram -->
+                <div class="frame-shell slide-panel" style="display:none;">
+                  <span class="vf-tick vf-tl"></span><span class="vf-tick vf-tr"></span><span class="vf-tick vf-bl"></span><span class="vf-tick vf-br"></span>
+                  <button type="button" class="embed-facade"
+                    style="background-image:url('https://picsum.photos/seed/haflah2/900/506')"
+                    data-embed-type="iframe"
+                    data-src="https://www.instagram.com/reel/DDOIqW2h_Oa/embed/"
+                    aria-label="Putar video Instagram 4/4">
+                    <span class="play-trigger">
+                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      PUTAR REEL 04
+                    </span>
+                    <span class="source-tag">INSTAGRAM - 4/4</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3 font-mono text-xs font-bold">
+                  <span class="sec-accent">INDEX 01.3</span>
+                  <span style="color: var(--ink-dim);">DOCUMENTARY // 4 REELS</span>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all">Batch Aftermovie / Short Documentary</span>
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all">Short Yearbook Video</span>
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all">Music Video Cover</span>
+                </div>
+
+                <h3 class="font-display uppercase text-3xl sm:text-4xl leading-[0.98] mb-5">HAFLAH AKHIRUSANAH - Short Recap Video</h3>
+
+                <div class="b-t mb-5 text-sm">
+                  <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Jenis</span>
+                    <span class="font-medium">Video Recap dan Dokumentasi Singkat</span>
+                  </div>
+                  <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Role</span>
+                    <span class="font-medium">Videografer dan Editor</span>
+                  </div>
+                  <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b items-center">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Software</span>
+                    <div class="flex items-center gap-3">
+                      <img src="https://images.seeklogo.com/logo-png/43/1/capcut-logo-png_seeklogo-437025.png" alt="CapCut" title="CapCut" class="w-6 h-6 object-contain" onerror="this.src='https://placehold.co/24x24/111113/ffffff?text=CC'">
+                      <img src="https://downloads.image-line.com/Press/FL%20Studio%20Mobile3%20Rounded%201024.png" alt="FL Studio Mobile" title="FL Studio Mobile (Music Composition)" class="w-6 h-6 object-contain" onerror="this.src='https://placehold.co/24x24/111113/ffffff?text=FL'">
+                    </div>
+                  </div>
+                </div>
+
+                <p class="text-sm leading-relaxed mb-5" style="color: var(--ink-dim);">
+                  Pada video ini, saya mengumpulkan seluruh momen atau dokumentasi kegiatan pondok tersebut dalam bentuk video recap yang menarik. Selain kompilasi video dokumentasi dan berbagai momen, saya juga menyisipkan sebuah nasehat yang dibawakan oleh Pengasuh dari Pondok Pesantren tersebut.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 b-t">
+                <a href="https://www.youtube.com/watch?v=c01K60DZ5VE" target="_blank" rel="noopener"
+                   class="font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:underline">
+                  LIHAT PROYEK LENGKAP <span>→</span>
+                </a>
+                <button type="button" class="drawer-toggle font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all hover:bg-[var(--bg-elevated)]" aria-expanded="false">
+                  CATATAN PRODUKSI +
+                </button>
+              </div>
+
+              <div class="note-drawer">
+                <div class="note-drawer-inner">
+                  <div class="mt-3 p-3.5 b-all font-mono text-xs leading-relaxed" style="background-color: var(--bg-elevated); color: var(--ink-dim);">
+                    PENDEKATAN: Menyusun struktur dokumenter multi-format (4 bagian) yang menggabungkan arsip kegiatan santri dengan rekaman nasehat pengasuh sebagai jangkar emosional.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 01.4: PROFIL MAN 3 MAJALENGKA -->
+        <article class="archive-row py-10 sm:py-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+            <div class="lg:col-span-7">
+              <div class="frame-shell">
+                <span class="vf-tick vf-tl"></span>
+                <span class="vf-tick vf-tr"></span>
+                <span class="vf-tick vf-bl"></span>
+                <span class="vf-tick vf-br"></span>
+                <button type="button" class="embed-facade"
+                  style="background-image:url('https://i.ytimg.com/vi/0J085c3LqK8/hqdefault.jpg')"
+                  data-embed-type="iframe"
+                  data-src="https://www.youtube.com/embed/0J085c3LqK8?autoplay=1&rel=0"
+                  aria-label="Putar video Profil MAN 3 Majalengka">
+                  <span class="play-trigger">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    PUTAR PROFIL
+                  </span>
+                  <span class="source-tag">YOUTUBE</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3 font-mono text-xs font-bold">
+                  <span class="sec-accent">INDEX 01.4</span>
+                  <span style="color: var(--ink-dim);">INSTITUTIONAL // 2024</span>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all">Video Pendek</span>
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all">Cinematic</span>
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all">Recap 2024</span>
+                </div>
+
+                <h3 class="font-display uppercase text-3xl sm:text-4xl leading-[0.98] mb-5">PROFIL MAN 3 MAJALENGKA</h3>
+
+                <div class="b-t mb-5 text-sm">
+                  <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Jenis</span>
+                    <span class="font-medium">Video Profil Sekolah</span>
+                  </div>
+                  <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Role</span>
+                    <span class="font-medium">Writer, Videografer dan Editor</span>
+                  </div>
+                  <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b items-center">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Software</span>
+                    <div class="flex items-center gap-3">
+                      <img src="https://images.seeklogo.com/logo-png/43/1/capcut-logo-png_seeklogo-437025.png" alt="CapCut" title="CapCut" class="w-6 h-6 object-contain" onerror="this.src='https://placehold.co/24x24/111113/ffffff?text=CC'">
+                    </div>
+                  </div>
+                </div>
+
+                <p class="text-sm leading-relaxed mb-5" style="color: var(--ink-dim);">
+                  Selain membuat Video dan Film pendek, saya juga berpengalaman dalam membuat Video Profil Sekolah. Mulai dari Perencanaan, pengambilan gambar hingga Proses Editing.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 b-t">
+                <a href="https://www.youtube.com/watch?v=0J085c3LqK8" target="_blank" rel="noopener"
+                   class="font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:underline">
+                  LIHAT PROYEK LENGKAP <span>→</span>
+                </a>
+                <button type="button" class="drawer-toggle font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all hover:bg-[var(--bg-elevated)]" aria-expanded="false">
+                  CATATAN PRODUKSI +
+                </button>
+              </div>
+
+              <div class="note-drawer">
+                <div class="note-drawer-inner">
+                  <div class="mt-3 p-3.5 b-all font-mono text-xs leading-relaxed" style="background-color: var(--bg-elevated); color: var(--ink-dim);">
+                    PENDEKATAN: Menangani produksi end-to-end mulai dari penulisan naskah profil (Writer), pengarahan shot lingkungan sekolah, hingga penyuntingan ritmis.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 01.5: THANKS 2024 - Short Recap Video -->
+        <article class="archive-row py-10 sm:py-12 pb-0">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+            <div class="lg:col-span-7">
+              <div class="frame-shell">
+                <span class="vf-tick vf-tl"></span>
+                <span class="vf-tick vf-tr"></span>
+                <span class="vf-tick vf-bl"></span>
+                <span class="vf-tick vf-br"></span>
+                <button type="button" class="embed-facade"
+                  style="background-image:url('https://i.ytimg.com/vi/3JGx1IeVl80/hqdefault.jpg')"
+                  data-embed-type="iframe"
+                  data-src="https://www.youtube.com/embed/3JGx1IeVl80?autoplay=1&rel=0"
+                  aria-label="Putar video Thanks 2024">
+                  <span class="play-trigger">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    PUTAR RECAP
+                  </span>
+                  <span class="source-tag">YOUTUBE</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3 font-mono text-xs font-bold">
+                  <span class="sec-accent">INDEX 01.5</span>
+                  <span style="color: var(--ink-dim);">PERSONAL REEL // 2024</span>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all">Video Pendek</span>
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all">Cinematic</span>
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all">Recap 2024</span>
+                </div>
+
+                <h3 class="font-display uppercase text-3xl sm:text-4xl leading-[0.98] mb-5">THANKS 2024 - Short Recap Video</h3>
+
+                <div class="b-t mb-5 text-sm">
+                  <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Jenis</span>
+                    <span class="font-medium">Video Pendek</span>
+                  </div>
+                  <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Role</span>
+                    <span class="font-medium">Videografer dan Editor</span>
+                  </div>
+                  <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b items-center">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Software</span>
+                    <div class="flex items-center gap-3">
+                      <img src="https://images.seeklogo.com/logo-png/43/1/capcut-logo-png_seeklogo-437025.png" alt="CapCut" title="CapCut" class="w-6 h-6 object-contain" onerror="this.src='https://placehold.co/24x24/111113/ffffff?text=CC'">
+                    </div>
+                  </div>
+                </div>
+
+                <p class="text-sm leading-relaxed mb-5" style="color: var(--ink-dim);">
+                  Di video singkat ini, saya bertujuan untuk merayakan akhir tahun 2024 dengan membuat video pendek cinematic di malam terakhir sebelum pergantian tahun.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 b-t">
+                <a href="https://www.youtube.com/watch?v=3JGx1IeVl80" target="_blank" rel="noopener"
+                   class="font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:underline">
+                  LIHAT PROYEK LENGKAP <span>→</span>
+                </a>
+                <button type="button" class="drawer-toggle font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all hover:bg-[var(--bg-elevated)]" aria-expanded="false">
+                  CATATAN PRODUKSI +
+                </button>
+              </div>
+
+              <div class="note-drawer">
+                <div class="note-drawer-inner">
+                  <div class="mt-3 p-3.5 b-all font-mono text-xs leading-relaxed" style="background-color: var(--bg-elevated); color: var(--ink-dim);">
+                    PENDEKATAN: Eksplorasi pencahayaan malam (low-light handheld) pada malam pergantian tahun dengan potongan cepat yang selaras dengan ketukan musik.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SECTION 02 — ANIMATION & VFX (#animation)
+         ========================================================= -->
+    <section id="animation" data-cat="animation" class="work-section max-w-[1280px] mx-auto px-4 sm:px-8 py-16 sm:py-24 scroll-mt-28 b-b">
+      <!-- Split Editorial Section Header -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 mb-10 b-b items-end">
+        <div class="lg:col-span-7">
+          <div class="flex items-center gap-3 mb-2 font-mono text-xs font-bold tracking-[0.12em] uppercase sec-accent">
+            <span>02 / KATEGORI</span>
+            <span class="h-[1px] w-8 inline-block" style="background-color: var(--sec-accent);"></span>
+          </div>
+          <h2 class="font-display uppercase text-4xl sm:text-6xl leading-[0.94] tracking-tight">
+            Animation & VFX
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-sm sm:text-[15px] leading-relaxed" style="color: var(--ink-dim);">
+            Selain Videografi, saya juga membuat karya berupa video animasi dan visual effects dengan menerapkan teknik videografi yang sudah saya kuasai di lapangan.
+          </p>
+        </div>
+      </div>
+
+      <!-- Compilation Reel Block -->
+      <div class="mb-14 sm:mb-16">
+        <div class="flex items-center justify-between px-3.5 py-2 b-t b-l b-r font-mono text-[11px] font-semibold uppercase tracking-[0.08em]" style="background-color: var(--bg-elevated);">
+          <span>REEL 02 // ANIMATION & VFX — COMPILATION REEL</span>
+          <span class="sec-accent">UNREAL ENGINE // 3D</span>
+        </div>
+        <div class="frame-shell">
+          <span class="vf-tick vf-tl"></span>
+          <span class="vf-tick vf-tr"></span>
+          <span class="vf-tick vf-bl"></span>
+          <span class="vf-tick vf-br"></span>
+          <button type="button" class="embed-facade"
+            style="background-image:url('https://picsum.photos/seed/animreel/1600/900')"
+            data-embed-type="iframe"
+            data-src="GANTI_DENGAN_LINK_VIDEO_KOMPILASI_ANIMASI"
+            aria-label="Putar video kompilasi Animation & VFX">
+            <span class="play-trigger">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              PUTAR COMPILATION REEL
+            </span>
+            <span class="source-tag">REEL KOMPILASI — KLIK UNTUK MEMUAT</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Archive Project Rows -->
+      <div class="divide-y" style="border-color: var(--line);">
+
+        <!-- PROJECT 02.1: Does The World Care? -->
+        <article class="archive-row py-10 sm:py-12 first:pt-0">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+            <div class="lg:col-span-7">
+              <div class="frame-shell">
+                <span class="vf-tick vf-tl"></span>
+                <span class="vf-tick vf-tr"></span>
+                <span class="vf-tick vf-bl"></span>
+                <span class="vf-tick vf-br"></span>
+                <button type="button" class="embed-facade"
+                  style="background-image:url('https://i.ytimg.com/vi/o6KUXnEJeMM/hqdefault.jpg')"
+                  data-embed-type="iframe"
+                  data-src="https://www.youtube.com/embed/o6KUXnEJeMM?autoplay=1&rel=0"
+                  aria-label="Putar video Does The World Care">
+                  <span class="play-trigger">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    PUTAR VISUALIZER
+                  </span>
+                  <span class="source-tag">YOUTUBE</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3 font-mono text-xs font-bold">
+                  <span class="sec-accent">INDEX 02.1</span>
+                  <span style="color: var(--ink-dim);">3D VFX // REAL-TIME</span>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all">Motion Graphics (3D)</span>
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all">Animation & VFX</span>
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all sec-accent">Unreal Engine</span>
+                </div>
+
+                <h3 class="font-display uppercase text-3xl sm:text-4xl leading-[0.98] mb-5">Does The World Care? | Music Video</h3>
+
+                <div class="b-t mb-5 text-sm">
+                  <div class="grid grid-cols-[112px_1fr] gap-3 py-2.5 b-b">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Jenis Animasi</span>
+                    <span class="font-medium">VFX, Niagara Particle & Chaos Physics Simulation</span>
+                  </div>
+                  <div class="grid grid-cols-[112px_1fr] gap-3 py-2.5 b-b items-center">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Pipeline</span>
+                    <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-semibold">
+                      <span class="px-2 py-0.5 b-all" style="background-color: var(--bg-elevated);">FL Studio Mobile</span>
+                      <span class="sec-accent">→</span>
+                      <span class="px-2 py-0.5 b-all" style="background-color: var(--bg-elevated);">Unreal Engine</span>
+                      <span class="sec-accent">→</span>
+                      <span class="px-2 py-0.5 b-all" style="background-color: var(--bg-elevated);">DaVinci Resolve</span>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="text-sm leading-relaxed mb-5" style="color: var(--ink-dim);">
+                  Video Visualizer ini menggambarkan betapa Keras, Kejam, dan Tidak Pedulinya dunia terhadap satu individu. Walaupun individu itu terus berjuang dan melibas apapun yang menghadangnya, tetap saja ia akan hancur atas tekanan dunia jika ia terus memikirkan apa yang dunia akan lakukan kepadanya jika ia mengambil suatu aksi.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 b-t">
+                <a href="https://www.youtube.com/watch?v=o6KUXnEJeMM" target="_blank" rel="noopener"
+                   class="font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:underline">
+                  LIHAT PROYEK LENGKAP <span>→</span>
+                </a>
+                <button type="button" class="drawer-toggle font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all hover:bg-[var(--bg-elevated)]" aria-expanded="false">
+                  CATATAN PRODUKSI +
+                </button>
+              </div>
+
+              <div class="note-drawer">
+                <div class="note-drawer-inner">
+                  <div class="mt-3 p-3.5 b-all font-mono text-xs leading-relaxed" style="background-color: var(--bg-elevated); color: var(--ink-dim);">
+                    PIPELINE TEKNIS: Simulasi kehancuran objek real-time menggunakan Chaos Physics dan partikel Niagara di Unreal Engine, dikombinasikan dengan virtual camera shake ala sinematografi handheld.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 02.2: What Remains of Me -->
+        <article class="archive-row py-10 sm:py-12 pb-0">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+            <div class="lg:col-span-7">
+              <div class="frame-shell">
+                <span class="vf-tick vf-tl"></span>
+                <span class="vf-tick vf-tr"></span>
+                <span class="vf-tick vf-bl"></span>
+                <span class="vf-tick vf-br"></span>
+                <button type="button" class="embed-facade"
+                  style="background-image:url('https://i.ytimg.com/vi/zowI4EUcTbE/hqdefault.jpg')"
+                  data-embed-type="iframe"
+                  data-src="https://www.youtube.com/embed/zowI4EUcTbE?si=7YbeoVZVYNjcYrXS&autoplay=1&rel=0"
+                  aria-label="Putar video What Remains of Me">
+                  <span class="play-trigger">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    PUTAR VISUALIZER
+                  </span>
+                  <span class="source-tag">YOUTUBE</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3 font-mono text-xs font-bold">
+                  <span class="sec-accent">INDEX 02.2</span>
+                  <span style="color: var(--ink-dim);">3D VFX // REAL-TIME</span>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all">Motion Graphics (3D)</span>
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all">Animation & VFX</span>
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all sec-accent">Unreal Engine</span>
+                </div>
+
+                <h3 class="font-display uppercase text-3xl sm:text-4xl leading-[0.98] mb-5">What Remains of Me - Music Video</h3>
+
+                <div class="b-t mb-5 text-sm">
+                  <div class="grid grid-cols-[112px_1fr] gap-3 py-2.5 b-b">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Jenis Animasi</span>
+                    <span class="font-medium">VFX, Niagara Particle & Chaos Physics Simulation</span>
+                  </div>
+                  <div class="grid grid-cols-[112px_1fr] gap-3 py-2.5 b-b items-center">
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Pipeline</span>
+                    <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-semibold">
+                      <span class="px-2 py-0.5 b-all" style="background-color: var(--bg-elevated);">FL Studio Mobile</span>
+                      <span class="sec-accent">→</span>
+                      <span class="px-2 py-0.5 b-all" style="background-color: var(--bg-elevated);">Unreal Engine</span>
+                      <span class="sec-accent">→</span>
+                      <span class="px-2 py-0.5 b-all" style="background-color: var(--bg-elevated);">DaVinci Resolve</span>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="text-sm leading-relaxed mb-5" style="color: var(--ink-dim);">
+                  Video Visualizer ini menggambarkan betapa Keras, Kejam, dan Tidak Pedulinya dunia terhadap satu individu. Walaupun individu itu terus berjuang dan melibas apapun yang menghadangnya, tetap saja ia akan hancur atas tekanan dunia jika ia terus memikirkan apa yang dunia akan lakukan kepadanya jika ia mengambil suatu aksi.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 b-t">
+                <a href="https://www.youtube.com/watch?v=zowI4EUcTbE" target="_blank" rel="noopener"
+                   class="font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:underline">
+                  LIHAT PROYEK LENGKAP <span>→</span>
+                </a>
+                <button type="button" class="drawer-toggle font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all hover:bg-[var(--bg-elevated)]" aria-expanded="false">
+                  CATATAN PRODUKSI +
+                </button>
+              </div>
+
+              <div class="note-drawer">
+                <div class="note-drawer-inner">
+                  <div class="mt-3 p-3.5 b-all font-mono text-xs leading-relaxed" style="background-color: var(--bg-elevated); color: var(--ink-dim);">
+                    PIPELINE TEKNIS: Integrasi audio komposisi sendiri dengan pencahayaan atmosferik dan simulasi partikel di Unreal Engine, dilanjutkan final color grade di DaVinci Resolve.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. SECTION 03 — UNREAL GAME DEVELOPMENT (#gamedev)
+         ========================================================= -->
+    <section id="gamedev" data-cat="gamedev" class="work-section max-w-[1280px] mx-auto px-4 sm:px-8 py-16 sm:py-24 scroll-mt-28 b-b">
+      <!-- Split Editorial Section Header -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 mb-10 b-b items-end">
+        <div class="lg:col-span-7">
+          <div class="flex items-center gap-3 mb-2 font-mono text-xs font-bold tracking-[0.12em] uppercase sec-accent">
+            <span>03 / KATEGORI</span>
+            <span class="h-[1px] w-8 inline-block" style="background-color: var(--sec-accent);"></span>
+          </div>
+          <h2 class="font-display uppercase text-4xl sm:text-6xl leading-[0.94] tracking-tight">
+            Unreal Game Development
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-sm sm:text-[15px] leading-relaxed" style="color: var(--ink-dim);">
+            Selain membuat karya visual, saya juga membuat karya interaktif seperti game yang bisa dijelajah dan dinikmati oleh para player, dan di dalam game ini juga saya menerapkan semua kemampuan yang sudah saya pelajari.
+          </p>
+        </div>
+      </div>
+
+      <!-- Compilation Reel Block -->
+      <div class="mb-14 sm:mb-16">
+        <div class="flex items-center justify-between px-3.5 py-2 b-t b-l b-r font-mono text-[11px] font-semibold uppercase tracking-[0.08em]" style="background-color: var(--bg-elevated);">
+          <span>REEL 03 // GAME DEVELOPMENT — COMPILATION REEL</span>
+          <span class="sec-accent">UNREAL ENGINE 5</span>
+        </div>
+        <div class="frame-shell">
+          <span class="vf-tick vf-tl"></span>
+          <span class="vf-tick vf-tr"></span>
+          <span class="vf-tick vf-bl"></span>
+          <span class="vf-tick vf-br"></span>
+          <button type="button" class="embed-facade"
+            style="background-image:url('https://picsum.photos/seed/gamereel/1600/900')"
+            data-embed-type="iframe"
+            data-src="GANTI_DENGAN_LINK_VIDEO_KOMPILASI_GAME"
+            aria-label="Putar video kompilasi Game Development">
+            <span class="play-trigger">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              PUTAR COMPILATION REEL
+            </span>
+            <span class="source-tag">REEL KOMPILASI — KLIK UNTUK MEMUAT</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Project 03.1: Hollow Signal -->
+      <article class="archive-row">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+          <div class="lg:col-span-7 two-embeds">
+            <!-- Sharp Tab Switcher Bar -->
+            <div class="flex b-t b-l b-r" role="tablist" aria-label="Platform Distribusi Game">
+              <button type="button" role="tab" aria-selected="true" data-tab="itch"
+                      class="tab-btn flex-1 py-2.5 px-4 font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+                      style="background-color: var(--ink); color: var(--bg);">
+                01 // ITCH.IO WIDGET
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab="gamejolt"
+                      class="tab-btn flex-1 py-2.5 px-4 font-mono text-xs font-bold uppercase tracking-wider b-l transition-colors"
+                      style="background-color: var(--bg-elevated); color: var(--ink-dim);">
+                02 // GAMEJOLT
+              </button>
+            </div>
+
+            <!-- Panel 1: itch.io -->
+            <div class="frame-shell" data-panel="itch">
+              <span class="vf-tick vf-tl"></span><span class="vf-tick vf-tr"></span><span class="vf-tick vf-bl"></span><span class="vf-tick vf-br"></span>
+              <button type="button" class="embed-facade"
+                style="background-image:url('https://picsum.photos/seed/game01/900/506')"
+                data-embed-type="iframe"
+                data-src="https://itch.io/embed/4143539"
+                aria-label="Muat widget itch.io">
+                <span class="play-trigger">
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  MUAT WIDGET ITCH.IO
+                </span>
+                <span class="source-tag">ITCH.IO — KLIK UNTUK MEMUAT</span>
+              </button>
+            </div>
+
+            <!-- Panel 2: GameJolt -->
+            <div class="frame-shell" data-panel="gamejolt" style="display:none;">
+              <span class="vf-tick vf-tl"></span><span class="vf-tick vf-tr"></span><span class="vf-tick vf-bl"></span><span class="vf-tick vf-br"></span>
+              <button type="button" class="embed-facade"
+                style="background-image:url('https://picsum.photos/seed/game02/900/506')"
+                data-embed-type="link"
+                data-src="https://gamejolt.com/"
+                aria-label="Buka halaman GameJolt">
+                <span class="play-trigger">
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  BUKA HALAMAN GAMEJOLT ↗
+                </span>
+                <span class="source-tag">GAMEJOLT — GANTI DENGAN EMBED-MU</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3 font-mono text-xs font-bold">
+                <span class="sec-accent">INDEX 03.1</span>
+                <span style="color: var(--ink-dim);">INTERACTIVE BUILD</span>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all sec-accent">GAME DEV</span>
+              </div>
+
+              <h3 class="font-display uppercase text-3xl sm:text-4xl leading-[0.98] mb-5">Judul Karya: "Hollow Signal"</h3>
+
+              <div class="b-t mb-5 text-sm">
+                <div class="grid grid-cols-[112px_1fr] gap-3 py-2.5 b-b">
+                  <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Genre</span>
+                  <span class="font-medium">Sci-fi Puzzle Adventure, single-player</span>
+                </div>
+                <div class="grid grid-cols-[112px_1fr] gap-3 py-2.5 b-b">
+                  <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Game Engine</span>
+                  <span class="font-medium">Unreal Engine 5 — Blueprint & Lumen</span>
+                </div>
+              </div>
+
+              <p class="text-sm leading-relaxed mb-5" style="color: var(--ink-dim);">
+                Ganti dengan sinopsis singkat gameplay: mekanik inti, durasi main, dan status pengembangan.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 b-t">
+              <a href="https://itch.io" target="_blank" rel="noopener"
+                 class="font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:underline">
+                MAINKAN DI ITCH.IO <span>→</span>
+              </a>
+              <button type="button" class="drawer-toggle font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all hover:bg-[var(--bg-elevated)]" aria-expanded="false">
+                CATATAN PRODUKSI +
+              </button>
+            </div>
+
+            <div class="note-drawer">
+              <div class="note-drawer-inner">
+                <div class="mt-3 p-3.5 b-all font-mono text-xs leading-relaxed" style="background-color: var(--bg-elevated); color: var(--ink-dim);">
+                  ARSITEKTUR: Dibangun menggunakan sistem Blueprint visual scripting dan pencahayaan dinamis Lumen pada Unreal Engine 5.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         7. SECTION 04 — MUSIC PRODUCING (#music)
+         ========================================================= -->
+    <section id="music" data-cat="music" class="work-section max-w-[1280px] mx-auto px-4 sm:px-8 py-16 sm:py-24 scroll-mt-28 b-b">
+      <!-- Split Editorial Section Header -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 mb-10 b-b items-end">
+        <div class="lg:col-span-7">
+          <div class="flex items-center gap-3 mb-2 font-mono text-xs font-bold tracking-[0.12em] uppercase sec-accent">
+            <span>04 / KATEGORI</span>
+            <span class="h-[1px] w-8 inline-block" style="background-color: var(--sec-accent);"></span>
+          </div>
+          <h2 class="font-display uppercase text-4xl sm:text-6xl leading-[0.94] tracking-tight">
+            Music Producing
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-sm sm:text-[15px] leading-relaxed" style="color: var(--ink-dim);">
+            Produksi musik original, dari scoring instrumental sampai lagu dengan music video.
+          </p>
+        </div>
+      </div>
+
+      <!-- Project 04.1: Ruang Kosong -->
+      <article class="archive-row">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+          <div class="lg:col-span-7">
+            <div class="frame-shell audio-shell">
+              <button type="button" class="embed-facade"
+                style="background-image:url('https://picsum.photos/seed/music01/900/300')"
+                data-embed-type="iframe-audio"
+                data-src="https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT?utm_source=generator"
+                aria-label="Muat pemutar Spotify Ruang Kosong">
+                <span class="play-trigger">
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  MUAT PEMUTAR SPOTIFY
+                </span>
+                <span class="source-tag">SPOTIFY — KLIK UNTUK MEMUAT</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3 font-mono text-xs font-bold">
+                <span class="sec-accent">INDEX 04.1</span>
+                <span style="color: var(--ink-dim);">ORIGINAL TRACK</span>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all sec-accent">MUSIC PRODUCING</span>
+              </div>
+
+              <h3 class="font-display uppercase text-3xl sm:text-4xl leading-[0.98] mb-5">Judul Karya: "Ruang Kosong"</h3>
+
+              <div class="b-t mb-5 text-sm">
+                <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b">
+                  <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Genre</span>
+                  <span class="font-medium">Synth-pop / Bedroom Pop</span>
+                </div>
+                <div class="grid grid-cols-[96px_1fr] gap-3 py-2.5 b-b">
+                  <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--ink-dim);">Sinopsis</span>
+                  <span class="font-medium">Lagu tentang rasa rindu pada rumah, dibungkus synth hangat dan beat downtempo.</span>
+                </div>
+              </div>
+
+              <p class="text-sm leading-relaxed mb-5" style="color: var(--ink-dim);">
+                Ganti dengan cerita proses produksi: DAW yang dipakai, plugin/VST andalan, dan proses mixing-mastering.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 b-t">
+              <a href="https://open.spotify.com" target="_blank" rel="noopener"
+                 class="font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:underline">
+                DENGARKAN DI SPOTIFY <span>→</span>
+              </a>
+              <button type="button" class="drawer-toggle font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 b-all hover:bg-[var(--bg-elevated)]" aria-expanded="false">
+                CATATAN PRODUKSI +
+              </button>
+            </div>
+
+            <div class="note-drawer">
+              <div class="note-drawer-inner">
+                <div class="mt-3 p-3.5 b-all font-mono text-xs leading-relaxed" style="background-color: var(--bg-elevated); color: var(--ink-dim);">
+                  ARANSEMEN: Lapisan analog-style synth pad dan tekstur ritme downtempo yang dirancang untuk membangun atmosfer intim.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         8. CONTACT & FOOTER (#contact)
+         ========================================================= -->
+    <section id="contact" class="max-w-[1280px] mx-auto px-4 sm:px-8 py-20 sm:py-28 scroll-mt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 b-t b-l">
+        <!-- Left 7 Cols: Editorial Callout -->
+        <div class="lg:col-span-7 p-6 sm:p-10 md:p-12 b-r b-b flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold tracking-[0.14em] uppercase block mb-4" style="color: var(--active-accent);">
+              05 / HUBUNGI SAYA
+            </span>
+            <h2 class="font-display uppercase text-4xl sm:text-6xl leading-[0.95] tracking-tight max-w-xl mb-8">
+              Punya proyek lintas medium? Mari bicarakan.
+            </h2>
+          </div>
+
+          <div>
+            <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider block mb-2" style="color: var(--ink-dim);">
+              DIRECT ELECTRONIC MAIL
+            </span>
+            <a href="mailto:halo@namamu.com"
+               class="font-mono text-xl sm:text-3xl font-bold pb-1 border-b-2 inline-block hover:opacity-75 transition-opacity"
+               style="color: var(--active-accent); border-color: var(--active-accent);">
+              halo@namamu.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Structured Social Index -->
+        <div class="lg:col-span-5 b-r b-b flex flex-col justify-between" style="background-color: var(--bg-elevated);">
+          <div class="p-6 sm:p-8 b-b">
+            <span class="font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] block" style="color: var(--ink-dim);">
+              KANAL & DISTRIBUSI KARYA
+            </span>
+          </div>
+          <div class="flex flex-col divide-y flex-1" style="border-color: var(--line);">
+            <a href="#" target="_blank" rel="noopener" class="px-6 sm:px-8 py-4 font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-between hover:bg-[var(--bg)] transition-colors">
+              <span>INSTAGRAM</span>
+              <span>↗</span>
+            </a>
+            <a href="#" target="_blank" rel="noopener" class="px-6 sm:px-8 py-4 font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-between hover:bg-[var(--bg)] transition-colors">
+              <span>BEHANCE</span>
+              <span>↗</span>
+            </a>
+            <a href="#" target="_blank" rel="noopener" class="px-6 sm:px-8 py-4 font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-between hover:bg-[var(--bg)] transition-colors">
+              <span>VIMEO</span>
+              <span>↗</span>
+            </a>
+            <a href="#" target="_blank" rel="noopener" class="px-6 sm:px-8 py-4 font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-between hover:bg-[var(--bg)] transition-colors">
+              <span>ITCH.IO</span>
+              <span>↗</span>
+            </a>
+            <a href="#" target="_blank" rel="noopener" class="px-6 sm:px-8 py-4 font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-between hover:bg-[var(--bg)] transition-colors">
+              <span>SPOTIFY</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="b-t py-7 px-4 sm:px-8">
+    <div class="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] font-semibold tracking-[0.08em] uppercase" style="color: var(--ink-dim);">
+      <span>© 2026 AZHAR ASLAM</span>
+      <span>DIBUAT DENGAN NIAT BAIK</span>
+    </div>
+  </footer>
+
+  <!-- Sharp Rectangular Back-to-Top Button -->
+  <button type="button" id="toTop" aria-label="Kembali ke atas"
+    class="fixed right-5 bottom-5 sm:right-8 sm:bottom-8 z-50 px-3.5 py-2.5 b-all font-mono text-xs font-bold uppercase tracking-wider opacity-0 translate-y-3 pointer-events-none transition-all duration-200 hover:opacity-90"
+    style="background-color: var(--ink); color: var(--bg);">
+    ↑ TOP
+  </button>
+
+<script>
+(function() {
+  'use strict';
+
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* =========================================================
+     1. THEME TOGGLE WITH CIRCULAR REVEAL VIEW TRANSITION
+     ========================================================= */
+  const themeToggle = document.getElementById('themeToggle');
+  function applyTheme(isDark) {
+    root.classList.toggle('dark', isDark);
+  }
+
+  themeToggle.addEventListener('click', (e) => {
+    const goingDark = !root.classList.contains('dark');
+    if (document.startViewTransition && !reduceMotion) {
+      const x = e.clientX;
+      const y = e.clientY;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+      const t = document.startViewTransition(() => applyTheme(goingDark));
+      t.ready.then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
+          { duration: 540, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      });
+    } else {
+      applyTheme(goingDark);
+    }
+  });
+
+  /* =========================================================
+     2. TOP SCROLL RULE & BACK-TO-TOP CONTROL
+     ========================================================= */
+  const scrollRule = document.getElementById('scrollRule');
+  const toTopBtn = document.getElementById('toTop');
+
+  function onScroll() {
+    const y = window.scrollY;
+    const maxScroll = root.scrollHeight - root.clientHeight;
+    const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (y / maxScroll) * 100)) : 0;
+    scrollRule.style.width = pct + '%';
+
+    if (y > 650) {
+      toTopBtn.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toTopBtn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+    } else {
+      toTopBtn.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toTopBtn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  toTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
+  /* =========================================================
+     3. STICKY DISCIPLINE INDEX SCROLLSPY
+     ========================================================= */
+  const sections = document.querySelectorAll('.work-section');
+  const indexTabs = document.querySelectorAll('.index-tab');
+  const accentMap = {
+    camera: 'var(--c-camera)',
+    animation: 'var(--c-anim)',
+    gamedev: 'var(--c-game)',
+    music: 'var(--c-music)'
+  };
+
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        indexTabs.forEach(tab => {
+          tab.classList.toggle('active', tab.dataset.target === id);
+        });
+        if (accentMap[id]) {
+          root.style.setProperty('--active-accent', accentMap[id]);
+        }
+      }
+    });
+  }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
+
+  sections.forEach(sec => spyObserver.observe(sec));
+
+  /* =========================================================
+     4. EDITORIAL SCROLL REVEAL (NO BOUNCY GIMMICKS)
+     ========================================================= */
+  const archiveRows = document.querySelectorAll('.archive-row');
+  const rowObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        rowObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  archiveRows.forEach(row => rowObserver.observe(row));
+
+  /* =========================================================
+     5. EXPANDABLE "CATATAN PRODUKSI +" DRAWER
+     ========================================================= */
+  document.querySelectorAll('.drawer-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const container = btn.closest('.flex-col');
+      const drawer = container ? container.querySelector('.note-drawer') : null;
+      if (!drawer) return;
+
+      const isOpen = drawer.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      btn.textContent = isOpen ? 'CATATAN PRODUKSI −' : 'CATATAN PRODUKSI +';
+    });
+  });
+
+  /* =========================================================
+     6. CLICK-TO-LOAD EMBED FACADE
+     ========================================================= */
+  function bindFacade(button) {
+    if (!button || button.dataset.bound === '1') return;
+    button.dataset.bound = '1';
+
+    button.addEventListener('click', () => {
+      const src = button.dataset.src || '';
+      const type = button.dataset.embedType || 'iframe';
+      const shell = button.closest('.frame-shell');
+      if (!shell) return;
+
+      if (type === 'link') {
+        window.open(src, '_blank', 'noopener');
+        return;
+      }
+
+      if (!src || src.startsWith('GANTI_')) {
+        shell.innerHTML = `
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 font-mono text-xs leading-relaxed" style="background-color: var(--bg-elevated); color: var(--ink);">
+            <span class="uppercase font-bold tracking-wider mb-2 sec-accent">[ SLOT VIDEO KOMPILASI ]</span>
+            <p class="max-w-md" style="color: var(--ink-dim);">
+              Link video kompilasi belum diisi. Ganti atribut <code class="px-1.5 py-0.5 b-all" style="color: var(--ink);">data-src</code> pada elemen ini dengan URL embed video kamu.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.loading = 'lazy';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write';
+      iframe.allowFullscreen = true;
+      iframe.title = button.getAttribute('aria-label') || 'Embedded Media';
+      if (type === 'iframe-audio') {
+        iframe.style.minHeight = '180px';
+      }
+
+      shell.innerHTML = '';
+      shell.appendChild(iframe);
+    });
+  }
+
+  document.querySelectorAll('.embed-facade').forEach(bindFacade);
+
+  /* =========================================================
+     7. 4-SLIDE VIDEO SWITCHER (HAFLAH AKHIRUSANAH)
+     ========================================================= */
+  document.querySelectorAll('.slider-wrap').forEach(wrap => {
+    const panels = Array.from(wrap.querySelectorAll('.slide-panel'));
+    const counter = wrap.querySelector('.slide-counter');
+    const prevBtn = wrap.querySelector('[data-dir="prev"]');
+    const nextBtn = wrap.querySelector('[data-dir="next"]');
+    if (panels.length <= 1) return;
+
+    panels.forEach(panel => {
+      panel.dataset.originalHtml = panel.innerHTML;
+    });
+
+    let currentIdx = 0;
+
+    function showSlide(targetIdx) {
+      currentIdx = (targetIdx + panels.length) % panels.length;
+      if (counter) {
+        counter.textContent = `REEL SERIES // 0${currentIdx + 1} / 0${panels.length}`;
+      }
+
+      panels.forEach((panel, idx) => {
+        if (idx === currentIdx) {
+          panel.style.display = 'block';
+        } else {
+          panel.style.display = 'none';
+          // Reset active iframe on inactive slide so audio never leaks
+          if (panel.querySelector('iframe')) {
+            panel.innerHTML = panel.dataset.originalHtml;
+            bindFacade(panel.querySelector('.embed-facade'));
+          }
+        }
+      });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => showSlide(currentIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => showSlide(currentIdx + 1));
+  });
+
+  /* =========================================================
+     8. TAB SWITCHER (ITCH.IO / GAMEJOLT ON HOLLOW SIGNAL)
+     ========================================================= */
+  document.querySelectorAll('.two-embeds').forEach(container => {
+    const tabBtns = container.querySelectorAll('.tab-btn');
+    const panels = container.querySelectorAll('[data-panel]');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          const active = b.dataset.tab === target;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.style.backgroundColor = active ? 'var(--ink)' : 'var(--bg-elevated)';
+          b.style.color = active ? 'var(--bg)' : 'var(--ink-dim)';
+        });
+
+        panels.forEach(panel => {
+          panel.style.display = panel.dataset.panel === target ? '' : 'none';
+        });
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
